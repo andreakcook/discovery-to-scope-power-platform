@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{57a16575-253c-57f0-b127-ecee45f8a3eb}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{543d4f2a-2748-52ca-97b6-1e66fda58bf6}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{cb738eaf-2370-5072-9704-f5f19f933aac}" columns="1">
+                  <labels>
+                    <label description="Requirement" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dfbb7f27-ecfc-56af-829a-cba1c26c277b}">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{61afd631-5032-5cf7-8691-063907b69b32}">
+                        <labels>
+                          <label description="Discovery Session" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_discoverysession" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_discoverysession" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b3e97747-2302-5ed2-b8df-38afa6a719d1}">
+                        <labels>
+                          <label description="Key" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_proposalkey" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_proposalkey" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a408027-1a44-5408-a181-e29e092adcc4}">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_description" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fc7b9290-b9f0-5337-a541-d327b97204e7}">
+                        <labels>
+                          <label description="Type" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_type" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_type" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4f3154f6-16e1-53fe-8c3b-20219d3a9c2f}">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_priority" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_priority" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e3bb9e0e-4dbc-5520-98f3-8c574d5381c6}">
+                        <labels>
+                          <label description="Fit" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_fit" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_fit" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a6b4ce51-01a3-5519-998c-eb77c4460dea}">
+                        <labels>
+                          <label description="Rationale" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_rationale" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_rationale" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{2db62e36-41aa-5b2f-9983-32592010ab05}" columns="1">
+                  <labels>
+                    <label description="Review" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8626b0ff-7ebf-564d-9a5d-6bc7b27b37b4}">
+                        <labels>
+                          <label description="Source" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_source" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_source" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5c2c7ce4-a1df-5448-86ee-e5d5505b2bc1}">
+                        <labels>
+                          <label description="Review Status" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_reviewstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_reviewstatus" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6e043fb9-d461-564e-a2e4-2c2f7e7a1b74}">
+                        <labels>
+                          <label description="Reviewer Note" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_reviewernote" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_reviewernote" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f7eeafc6-5f2b-5f94-aff0-326f087451b1}">
+                        <labels>
+                          <label description="Approved By" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_approvedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_approvedby" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7dad51d4-8dc1-5201-bdf0-7c9a3f3c8a89}">
+                        <labels>
+                          <label description="Approved On" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_approvedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="rvb_approvedon" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b2db252f-406a-55ee-a3d8-2ad453ed9b8a}">
+                        <labels>
+                          <label description="Assist Run" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_assistrun" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_assistrun" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{7d835320-d281-55c1-a4f4-2f25ab407405}" columns="1">
+                  <labels>
+                    <label description="Estimate Lines" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4f6f2dc0-ea5e-56d1-a12b-432132273449}" showlabel="true" rowspan="8" colspan="1" auto="false">
+                        <labels>
+                          <label description="Estimate Lines" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="grid_rvb_requirement_estimateline" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" uniqueid="{d5104414-3505-5a90-804b-75927b69afdf}">
+                          <parameters>
+                            <ViewId>{151b7546-a736-555f-930c-be587e48a004}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>rvb_requirement_estimateline</RelationshipName>
+                            <TargetEntityType>rvb_estimateline</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>25</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A requirement heard in discovery, with its fit. Claude assist proposes; a person approves." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

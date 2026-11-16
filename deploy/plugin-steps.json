@@ -1,0 +1,17 @@
+{
+  "_about": "The plug-in step registrations for DiscoveryToScope.Plugins. Register them with the Plug-in Registration Tool after uploading the plug-in package (dotnet build src/DiscoveryToScope.Plugins makes the .nupkg). They are written down here, not yet in the solution source.",
+  "package": "DiscoveryToScope.Plugins",
+  "steps": [
+    { "plugin": "DiscoveryToScope.Plugins.RequirementGuardPlugin", "table": "rvb_requirement", "message": "Create", "stage": "PreOperation", "mode": "Synchronous" },
+    { "plugin": "DiscoveryToScope.Plugins.RequirementGuardPlugin", "table": "rvb_requirement", "message": "Update", "stage": "PreOperation", "mode": "Synchronous", "preImage": { "name": "PreImage", "columns": "all" } },
+    { "plugin": "DiscoveryToScope.Plugins.EstimateLineGuardPlugin", "table": "rvb_estimateline", "message": "Create", "stage": "PreOperation", "mode": "Synchronous", "unsecureConfiguration": "S=8;M=24;L=60" },
+    { "plugin": "DiscoveryToScope.Plugins.EstimateLineGuardPlugin", "table": "rvb_estimateline", "message": "Update", "stage": "PreOperation", "mode": "Synchronous", "unsecureConfiguration": "S=8;M=24;L=60", "preImage": { "name": "PreImage", "columns": "all" } },
+    { "plugin": "DiscoveryToScope.Plugins.ScopeDocumentGuardPlugin", "table": "rvb_scopedocument", "message": "Create", "stage": "PreOperation", "mode": "Synchronous" },
+    { "plugin": "DiscoveryToScope.Plugins.ScopeDocumentGuardPlugin", "table": "rvb_scopedocument", "message": "Update", "stage": "PreOperation", "mode": "Synchronous", "preImage": { "name": "PreImage", "columns": "all" } },
+    { "plugin": "DiscoveryToScope.Plugins.KeepOnRecordPlugin", "table": "rvb_discoverysession", "message": "Delete", "stage": "PreValidation", "mode": "Synchronous" },
+    { "plugin": "DiscoveryToScope.Plugins.KeepOnRecordPlugin", "table": "rvb_requirement", "message": "Delete", "stage": "PreValidation", "mode": "Synchronous" },
+    { "plugin": "DiscoveryToScope.Plugins.KeepOnRecordPlugin", "table": "rvb_estimateline", "message": "Delete", "stage": "PreValidation", "mode": "Synchronous" },
+    { "plugin": "DiscoveryToScope.Plugins.KeepOnRecordPlugin", "table": "rvb_scopedocument", "message": "Delete", "stage": "PreValidation", "mode": "Synchronous" },
+    { "plugin": "DiscoveryToScope.Plugins.KeepOnRecordPlugin", "table": "rvb_assistrun", "message": "Delete", "stage": "PreValidation", "mode": "Synchronous" }
+  ]
+}

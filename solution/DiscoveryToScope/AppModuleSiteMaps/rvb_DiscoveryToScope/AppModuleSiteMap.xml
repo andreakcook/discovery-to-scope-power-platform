@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>rvb_DiscoveryToScope</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="rvb_area_scope" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Discovery to Scope" />
+      </Titles>
+      <Group Id="rvb_grp_discover">
+        <Titles>
+          <Title LCID="1033" Title="1. Discover" />
+        </Titles>
+        <SubArea Id="rvb_sub_rvb_discoverysession" Entity="rvb_discoverysession">
+          <Titles>
+            <Title LCID="1033" Title="Discovery Sessions" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="rvb_grp_review">
+        <Titles>
+          <Title LCID="1033" Title="2. Review" />
+        </Titles>
+        <SubArea Id="rvb_sub_rvb_requirement" Entity="rvb_requirement">
+          <Titles>
+            <Title LCID="1033" Title="Requirements" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="rvb_sub_rvb_estimateline" Entity="rvb_estimateline">
+          <Titles>
+            <Title LCID="1033" Title="Estimate Lines" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="rvb_grp_scope">
+        <Titles>
+          <Title LCID="1033" Title="3. Scope" />
+        </Titles>
+        <SubArea Id="rvb_sub_rvb_scopedocument" Entity="rvb_scopedocument">
+          <Titles>
+            <Title LCID="1033" Title="Scope Documents" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="rvb_grp_audit">
+        <Titles>
+          <Title LCID="1033" Title="Audit" />
+        </Titles>
+        <SubArea Id="rvb_sub_rvb_assistrun" Entity="rvb_assistrun">
+          <Titles>
+            <Title LCID="1033" Title="Assist Runs" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="Discovery to Scope" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

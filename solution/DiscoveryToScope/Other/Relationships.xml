@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="rvb_account_discoverysession" />
+  <EntityRelationship Name="rvb_assistrun_estimateline" />
+  <EntityRelationship Name="rvb_assistrun_requirement" />
+  <EntityRelationship Name="rvb_discoverysession_assistrun" />
+  <EntityRelationship Name="rvb_discoverysession_requirement" />
+  <EntityRelationship Name="rvb_discoverysession_scopedocument" />
+  <EntityRelationship Name="rvb_requirement_estimateline" />
+  <EntityRelationship Name="rvb_systemuser_estimateline_approvedby" />
+  <EntityRelationship Name="rvb_systemuser_requirement_approvedby" />
+  <EntityRelationship Name="rvb_systemuser_scopedocument_approvedby" />
+</EntityRelationships>

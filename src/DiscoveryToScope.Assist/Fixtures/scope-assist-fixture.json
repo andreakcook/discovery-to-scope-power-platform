@@ -1,0 +1,292 @@
+{
+  "requirements": [
+    {
+      "key": "R1",
+      "title": "One household record across all eight branches",
+      "description": "Each family is one household in Dataverse with its members, home branch and membership type, so a family that uses Riverbend North and Riverbend Lakeside is counted once.",
+      "type": "Membership",
+      "priority": "Must have",
+      "fit": "Configure",
+      "rationale": "A household table with members as contacts, plus branch and membership columns, is setup with no code.",
+      "estimates": [
+        {
+          "phase": "Discover and Design",
+          "role": "Solution Architect",
+          "size": "M",
+          "assumptions": "The household model is agreed in one working session with the data coordinator and two branch directors."
+        },
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "M",
+          "assumptions": "Household, member and branch fields only; no changes to how the front desk works."
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "title": "Nightly membership and check-in feed into Dataverse",
+      "description": "Members, households and check-ins from the membership system arrive in Dataverse every night, so directors see this week's visits without an export.",
+      "type": "Integration",
+      "priority": "Must have",
+      "fit": "Build",
+      "rationale": "The membership system offers a nightly file export; loading it on a schedule needs an integration job (a dataflow or an Azure Function) with error handling.",
+      "estimates": [
+        {
+          "phase": "Data and Integration",
+          "role": "Developer",
+          "size": "L",
+          "assumptions": "The membership system can produce a nightly export of members, households and check-ins in a stable format."
+        },
+        {
+          "phase": "Data and Integration",
+          "role": "Data Specialist",
+          "size": "M",
+          "assumptions": "Field mapping is confirmed with the data coordinator against one month of real exports."
+        }
+      ]
+    },
+    {
+      "key": "R3",
+      "title": "Find and merge duplicate households",
+      "description": "Families who appear under different spellings across branches are matched and merged once, and new duplicates are caught when they are created.",
+      "type": "Data",
+      "priority": "Must have",
+      "fit": "Configure",
+      "rationale": "Standard matching and duplicate rules catch new duplicates; the one-time cleanup is data work, not code.",
+      "estimates": [
+        {
+          "phase": "Data and Integration",
+          "role": "Data Specialist",
+          "size": "L",
+          "assumptions": "One-time cleanup covers current households across all eight branches; the data coordinator decides the hard cases."
+        },
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "S",
+          "assumptions": "Matching on last name, address and phone is enough for new records."
+        }
+      ]
+    },
+    {
+      "key": "R4",
+      "title": "Monday branch scorecard for each director",
+      "description": "Every branch director opens one page on Monday with members, visits, joins, program fill and families drifting away, for their branch only.",
+      "type": "Reporting",
+      "priority": "Must have",
+      "fit": "Standard",
+      "rationale": "Standard Power BI reports on the Dataverse tables, filtered by branch, cover this once the household data is in place.",
+      "estimates": [
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "M",
+          "assumptions": "One dashboard design, filtered by branch, agreed with two directors before it is copied for all eight."
+        }
+      ]
+    },
+    {
+      "key": "R5",
+      "title": "Board packet built from the same numbers",
+      "description": "The monthly board packet pulls membership, program and giving numbers from the same Power BI model the directors use, so it takes two days instead of two weeks.",
+      "type": "Reporting",
+      "priority": "Must have",
+      "fit": "Configure",
+      "rationale": "A board page in the same Power BI report, with finance figures entered once a month by the finance lead.",
+      "estimates": [
+        {
+          "phase": "Discover and Design",
+          "role": "Solution Architect",
+          "size": "S",
+          "assumptions": "The current board packet is the template; no new measures are invented."
+        },
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "M",
+          "assumptions": "Monthly finance totals are entered by the finance lead, not integrated from the accounting system."
+        }
+      ]
+    },
+    {
+      "key": "R6",
+      "title": "Visit drift alert for branch directors",
+      "description": "When a household's visits drop well below its usual pattern, the branch director gets a short list to call that week.",
+      "type": "Membership",
+      "priority": "Should have",
+      "fit": "Configure",
+      "rationale": "A calculated column on visit counts and a scheduled cloud flow that builds the weekly list; no code.",
+      "estimates": [
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "M",
+          "assumptions": "Depends on the nightly check-in feed (R2). Thresholds are set with directors after two weeks of live data."
+        }
+      ]
+    },
+    {
+      "key": "R7",
+      "title": "Program waitlists in one place, with spots offered within 48 hours",
+      "description": "Program waitlists move out of branch spreadsheets into Dataverse, and when a spot opens the next family is offered it within 48 hours.",
+      "type": "Programs",
+      "priority": "Should have",
+      "fit": "Configure",
+      "rationale": "A waitlist table and a cloud flow that offers the spot and sets a reply deadline.",
+      "estimates": [
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "M",
+          "assumptions": "Program registration itself stays in the registration system; Dataverse holds the waitlist and the offer."
+        },
+        {
+          "phase": "Data and Integration",
+          "role": "Data Specialist",
+          "size": "S",
+          "assumptions": "Current waitlist spreadsheets are loaded once, branch by branch."
+        }
+      ]
+    },
+    {
+      "key": "R8",
+      "title": "Scholarship requests with logged approvals",
+      "description": "Families request financial assistance through one form; the branch director and the finance lead approve in the model-driven app, and every decision records who approved it and when.",
+      "type": "Programs",
+      "priority": "Should have",
+      "fit": "Configure",
+      "rationale": "A request table with an approval cloud flow and auditing gives the trail with no code.",
+      "estimates": [
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "M",
+          "assumptions": "One approval path for all branches: branch director, then finance lead."
+        }
+      ]
+    },
+    {
+      "key": "R9",
+      "title": "Show giving history on the household",
+      "description": "Gifts from the fundraising database appear on the household record, so a director can thank a family that both attends and gives.",
+      "type": "Integration",
+      "priority": "Should have",
+      "fit": "Build",
+      "rationale": "Gifts stay in the fundraising database; a monthly summary load onto the household needs a scheduled integration.",
+      "estimates": [
+        {
+          "phase": "Data and Integration",
+          "role": "Developer",
+          "size": "M",
+          "assumptions": "A monthly summary (last gift, year-to-date total) is enough; individual gift records stay in the fundraising database."
+        },
+        {
+          "phase": "Data and Integration",
+          "role": "Data Specialist",
+          "size": "S",
+          "assumptions": "Households are matched to donors by name and address, and unmatched donors go to a review list."
+        }
+      ]
+    },
+    {
+      "key": "R10",
+      "title": "Branch-level access for about 40 staff",
+      "description": "Directors see their own branch, the leadership team and finance lead see every branch, and the data coordinator can administer the environment.",
+      "type": "Security",
+      "priority": "Must have",
+      "fit": "Configure",
+      "rationale": "Business units by branch, security roles and teams; standard setup.",
+      "estimates": [
+        {
+          "phase": "Discover and Design",
+          "role": "Solution Architect",
+          "size": "S",
+          "assumptions": "About 40 users: eight directors, two admins, the finance lead and branch staff."
+        },
+        {
+          "phase": "Configure and Build",
+          "role": "Power Platform Maker",
+          "size": "S",
+          "assumptions": "Single sign-on is not part of this phase."
+        }
+      ]
+    },
+    {
+      "key": "R11",
+      "title": "Train directors and grow the data coordinator into the admin",
+      "description": "Each director learns the Monday scorecard and the drift list; the part-time data coordinator learns to run the environment day to day.",
+      "type": "Training",
+      "priority": "Must have",
+      "fit": "Standard",
+      "rationale": "Training and admin coaching on standard Power Platform; no build.",
+      "estimates": [
+        {
+          "phase": "Train and Launch",
+          "role": "Trainer",
+          "size": "M",
+          "assumptions": "Two live sessions for directors plus recorded walkthroughs; branch launches happen in two waves of four."
+        },
+        {
+          "phase": "Train and Launch",
+          "role": "Power Platform Maker",
+          "size": "S",
+          "assumptions": "Admin coaching for the data coordinator alongside the build, a few hours a week."
+        }
+      ]
+    },
+    {
+      "key": "R12",
+      "title": "Front-desk check-in stays in the membership system",
+      "description": "Staff check members in at the front desk in the membership system, which works well for them today.",
+      "type": "Membership",
+      "priority": "Could have",
+      "fit": "Out of Scope",
+      "rationale": "Check-in stays where it is; the nightly feed (R2) brings visits into Dataverse, so the front desk changes nothing.",
+      "estimates": []
+    },
+    {
+      "key": "R13",
+      "title": "Month-end close in the accounting system",
+      "description": "Finance raised whether month-end close should move.",
+      "type": "Data",
+      "priority": "Could have",
+      "fit": "Out of Scope",
+      "rationale": "Finance closes the month in the accounting system and that stays. Monthly totals for the board packet are entered once (R5).",
+      "estimates": []
+    },
+    {
+      "key": "R14",
+      "title": "Member self-service mobile app",
+      "description": "Members book programs and see their visits from a phone.",
+      "type": "Membership",
+      "priority": "Could have",
+      "fit": "Build",
+      "rationale": "A member-facing app would need a Power Pages site or a custom mobile build on top of the household model.",
+      "estimates": [
+        {
+          "phase": "Configure and Build",
+          "role": "Developer",
+          "size": "L",
+          "assumptions": "Built after the household record (R1) is live."
+        },
+        {
+          "phase": "Discover and Design",
+          "role": "Solution Architect",
+          "size": "S",
+          "assumptions": "Member journeys are designed with two branches first."
+        }
+      ]
+    },
+    {
+      "key": "R15",
+      "title": "Volunteer scheduling",
+      "description": "About 300 active volunteers are scheduled in spreadsheets today.",
+      "type": "Programs",
+      "priority": "Could have",
+      "fit": "Out of Scope",
+      "rationale": "The leader called this a later step. It fits naturally once households and programs are live in Dataverse.",
+      "estimates": []
+    }
+  ]
+}

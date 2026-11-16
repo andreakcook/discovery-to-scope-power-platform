@@ -1,0 +1,126 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "rvb_dataverseconnection"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365users": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "rvb_office365usersconnection"
+        },
+        "api": {
+          "name": "shared_office365users"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Scope Assist Function URL (rvb_ScopeAssistBaseUrl)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "rvb_ScopeAssistBaseUrl"
+          }
+        },
+        "Scope Assist Function Key (rvb_ScopeAssistFunctionKey)": {
+          "defaultValue": "",
+          "type": "SecureString",
+          "metadata": {
+            "schemaName": "rvb_ScopeAssistFunctionKey"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_discovery_session_is_selected": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Run from the Flow menu on a Discovery Session, as the signed-in user.",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger_Selected",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "rvb_discoverysessions"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_my_profile": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "description": "The Microsoft Entra object id of the person who clicked. The function runs every Dataverse call as this person.",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_office365users",
+              "operationId": "MyProfile_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users"
+            },
+            "parameters": {
+              "$select": "id"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Call_Scope_Assist": {
+          "runAfter": {
+            "Get_my_profile": [
+              "Succeeded"
+            ]
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "POST",
+            "uri": "@{parameters('Scope Assist Function URL (rvb_ScopeAssistBaseUrl)')}/generate-sow",
+            "headers": {
+              "Content-Type": "application/json",
+              "x-functions-key": "@parameters('Scope Assist Function Key (rvb_ScopeAssistFunctionKey)')"
+            },
+            "body": {
+              "sessionId": "@triggerOutputs()?['body/rvb_discoverysessionid']",
+              "callerObjectId": "@body('Get_my_profile')?['id']"
+            }
+          },
+          "runtimeConfiguration": {
+            "secureData": {
+              "properties": [
+                "inputs"
+              ]
+            }
+          }
+        },
+        "Tell_the_user": {
+          "runAfter": {
+            "Call_Scope_Assist": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "description": "The run history shows the outcome. The Assist Runs list on the session shows it too.",
+          "inputs": "@{body('Call_Scope_Assist')?['message']}"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

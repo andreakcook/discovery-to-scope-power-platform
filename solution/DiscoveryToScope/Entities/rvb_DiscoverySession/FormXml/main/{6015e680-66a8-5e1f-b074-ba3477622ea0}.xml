@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6015e680-66a8-5e1f-b074-ba3477622ea0}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{fed24560-d621-5a0b-a748-e036da173ca9}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{4df8443e-8c6a-5ea8-8893-109aad0a3440}" columns="1">
+                  <labels>
+                    <label description="Discovery Session" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dfbb7f27-ecfc-56af-829a-cba1c26c277b}">
+                        <labels>
+                          <label description="Session Name" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6729bf40-d109-5fc7-9b89-8ba773238842}">
+                        <labels>
+                          <label description="Organization" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_account" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ef0dbc3d-a6d1-5f78-9d81-f2811567ce68}">
+                        <labels>
+                          <label description="Engagement" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_engagement" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_engagement" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00438968-f752-5188-9718-b35f74e14236}">
+                        <labels>
+                          <label description="Session Date" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_sessiondate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="rvb_sessiondate" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{05da2a9b-9382-53f5-802b-aa78ef73a5c4}">
+                        <labels>
+                          <label description="Session Status" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_sessionstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_sessionstatus" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{20b99f0a-fe0b-5584-adee-d50538776641}">
+                        <labels>
+                          <label description="The Question" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_leaderquestion" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_leaderquestion" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2e93dddc-a9bf-512d-9133-076bc15ebe6d}">
+                        <labels>
+                          <label description="Goals" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_goals" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_goals" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08790762-09db-5043-b741-3dd3b94fc647}">
+                        <labels>
+                          <label description="How It Runs Today" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_currentstate" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_currentstate" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4b463116-0581-5e45-aa92-f8c0298f0b72}">
+                        <labels>
+                          <label description="Pains" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_pains" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_pains" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{84de1139-942e-5f75-8095-d38501f2da69}">
+                        <labels>
+                          <label description="Systems In Use" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_systemsinuse" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_systemsinuse" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{579bd68f-17a9-53cb-bea4-fe5cdd861ccb}">
+                        <labels>
+                          <label description="Success Measures" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_successmeasures" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_successmeasures" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{eec3c712-5e9d-550a-a87f-35f8f843a953}">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_notes" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_notes" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{45c3c93d-e6fd-5b09-8fa9-0bfe2fcabf99}" columns="1">
+                  <labels>
+                    <label description="Requirements" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dd35ea59-85b4-5786-a565-a1d47277f2ce}" showlabel="true" rowspan="8" colspan="1" auto="false">
+                        <labels>
+                          <label description="Requirements" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="grid_rvb_discoverysession_requirement" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" uniqueid="{dcf7c14d-e1b2-587a-a1ec-5919305b3185}">
+                          <parameters>
+                            <ViewId>{8aa59ed2-bdc0-5cb8-978d-96a86d9c36f4}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>rvb_discoverysession_requirement</RelationshipName>
+                            <TargetEntityType>rvb_requirement</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>25</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{25401115-7ae2-5c93-b84d-4a00be1b14c9}" columns="1">
+                  <labels>
+                    <label description="Scope Documents" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1b3f902d-dbc5-5988-8f85-619874569a89}" showlabel="true" rowspan="8" colspan="1" auto="false">
+                        <labels>
+                          <label description="Scope Documents" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="grid_rvb_discoverysession_scopedocument" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" uniqueid="{7102e3dd-9647-50d7-8485-c23fc3405117}">
+                          <parameters>
+                            <ViewId>{1c2e837b-a857-5085-a500-16c808b72b01}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>rvb_discoverysession_scopedocument</RelationshipName>
+                            <TargetEntityType>rvb_scopedocument</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>25</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{42dba589-dbd0-515f-a927-b0ffd9408408}" columns="1">
+                  <labels>
+                    <label description="Assist Runs" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2b29e75b-0160-56e6-8aa5-4cc47c901291}" showlabel="true" rowspan="8" colspan="1" auto="false">
+                        <labels>
+                          <label description="Assist Runs" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="grid_rvb_discoverysession_assistrun" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" uniqueid="{ccb11bea-bb4e-5208-9314-b00f6001c772}">
+                          <parameters>
+                            <ViewId>{7873dcb1-0954-57a3-8cbe-41eaa5e99eef}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>rvb_discoverysession_assistrun</RelationshipName>
+                            <TargetEntityType>rvb_assistrun</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>25</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="One discovery conversation, captured question-first." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

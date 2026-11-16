@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{7873dcb1-0954-57a3-8cbe-41eaa5e99eef}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="rvb_name" select="1" icon="1" preview="1">
+        <row name="result" id="rvb_assistrunid">
+          <cell name="rvb_name" width="150" />
+          <cell name="rvb_discoverysession" width="150" />
+          <cell name="rvb_mode" width="150" />
+          <cell name="rvb_outcome" width="150" />
+          <cell name="rvb_requirementsproposed" width="150" />
+          <cell name="rvb_estimatelinesproposed" width="150" />
+          <cell name="createdby" width="150" />
+          <cell name="createdon" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="rvb_assistrun">
+          <attribute name="rvb_name" />
+          <attribute name="rvb_discoverysession" />
+          <attribute name="rvb_mode" />
+          <attribute name="rvb_outcome" />
+          <attribute name="rvb_requirementsproposed" />
+          <attribute name="rvb_estimatelinesproposed" />
+          <attribute name="createdby" />
+          <attribute name="createdon" />
+          <attribute name="rvb_assistrunid" />
+          <order attribute="createdon" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Assist Runs" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

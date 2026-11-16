@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{151b7546-a736-555f-930c-be587e48a004}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="rvb_name" select="1" icon="1" preview="1">
+        <row name="result" id="rvb_estimatelineid">
+          <cell name="rvb_name" width="150" />
+          <cell name="rvb_requirement" width="150" />
+          <cell name="rvb_phase" width="150" />
+          <cell name="rvb_role" width="150" />
+          <cell name="rvb_effortsize" width="150" />
+          <cell name="rvb_hours" width="150" />
+          <cell name="rvb_reviewstatus" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="rvb_estimateline">
+          <attribute name="rvb_name" />
+          <attribute name="rvb_requirement" />
+          <attribute name="rvb_phase" />
+          <attribute name="rvb_role" />
+          <attribute name="rvb_effortsize" />
+          <attribute name="rvb_hours" />
+          <attribute name="rvb_reviewstatus" />
+          <attribute name="rvb_estimatelineid" />
+          <order attribute="rvb_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Estimate Lines" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

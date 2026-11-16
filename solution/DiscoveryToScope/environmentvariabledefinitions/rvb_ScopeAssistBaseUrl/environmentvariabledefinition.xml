@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<environmentvariabledefinition schemaname="rvb_ScopeAssistBaseUrl">
+  <description default="The Azure Function app base URL, for example https://yourapp.azurewebsites.net/api.">
+    <label description="The Azure Function app base URL, for example https://yourapp.azurewebsites.net/api." languagecode="1033" />
+  </description>
+  <displayname default="Scope Assist Function URL">
+    <label description="Scope Assist Function URL" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

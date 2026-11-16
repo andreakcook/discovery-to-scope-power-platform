@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1ddfc12e-6861-50bf-a523-0c7dbbcfd18d}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{f9340d16-038b-580d-a079-de0abdfc1d94}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{88fa34e5-f4c8-5289-acc5-8ff85df160b9}" columns="1">
+                  <labels>
+                    <label description="Assist Run" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dfbb7f27-ecfc-56af-829a-cba1c26c277b}">
+                        <labels>
+                          <label description="Run Number" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{61afd631-5032-5cf7-8691-063907b69b32}">
+                        <labels>
+                          <label description="Discovery Session" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_discoverysession" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_discoverysession" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fa808261-188f-528b-b9b2-125f68fc29c0}">
+                        <labels>
+                          <label description="Mode" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_mode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_mode" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{617808e4-ff21-5214-a920-0bba6db98898}">
+                        <labels>
+                          <label description="Model" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_model" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_model" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5d6efa53-e625-508b-8568-4abf2c3bf386}">
+                        <labels>
+                          <label description="Outcome" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_outcome" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_outcome" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{51626c64-fdef-5c03-8a89-ba80821974a9}">
+                        <labels>
+                          <label description="Message" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_message" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_message" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{150fd64f-75f5-51f6-b1ae-7620b97ff01f}">
+                        <labels>
+                          <label description="Requirements Proposed" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_requirementsproposed" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="rvb_requirementsproposed" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d42a8981-eed7-52cf-8e1d-6bf9d7350119}">
+                        <labels>
+                          <label description="Estimate Lines Proposed" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_estimatelinesproposed" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="rvb_estimatelinesproposed" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Audit log: one row for every Claude assist run that reaches the assist client. Created By is the person who ran it." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

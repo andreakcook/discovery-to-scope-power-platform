@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1c2e837b-a857-5085-a500-16c808b72b01}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="rvb_name" select="1" icon="1" preview="1">
+        <row name="result" id="rvb_scopedocumentid">
+          <cell name="rvb_name" width="150" />
+          <cell name="rvb_discoverysession" width="150" />
+          <cell name="rvb_status" width="150" />
+          <cell name="rvb_version" width="150" />
+          <cell name="rvb_totalhours" width="150" />
+          <cell name="rvb_approvedby" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="rvb_scopedocument">
+          <attribute name="rvb_name" />
+          <attribute name="rvb_discoverysession" />
+          <attribute name="rvb_status" />
+          <attribute name="rvb_version" />
+          <attribute name="rvb_totalhours" />
+          <attribute name="rvb_approvedby" />
+          <attribute name="rvb_scopedocumentid" />
+          <order attribute="rvb_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Scope Documents" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

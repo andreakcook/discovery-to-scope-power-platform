@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>rvb_DiscoveryToScope</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="rvb_discoverysession" />
+    <AppModuleComponent type="1" schemaName="rvb_requirement" />
+    <AppModuleComponent type="1" schemaName="rvb_estimateline" />
+    <AppModuleComponent type="1" schemaName="rvb_scopedocument" />
+    <AppModuleComponent type="1" schemaName="rvb_assistrun" />
+    <AppModuleComponent type="26" id="{742fe791-976b-5d94-aa7e-f45b165ac46d}" />
+    <AppModuleComponent type="26" id="{8aa59ed2-bdc0-5cb8-978d-96a86d9c36f4}" />
+    <AppModuleComponent type="26" id="{9d87ec0f-f37b-5a50-8e7d-fd4a210558db}" />
+    <AppModuleComponent type="26" id="{151b7546-a736-555f-930c-be587e48a004}" />
+    <AppModuleComponent type="26" id="{cb8bcdee-4a27-5b67-8ab0-e379803e1e7e}" />
+    <AppModuleComponent type="26" id="{1c2e837b-a857-5085-a500-16c808b72b01}" />
+    <AppModuleComponent type="26" id="{7873dcb1-0954-57a3-8cbe-41eaa5e99eef}" />
+    <AppModuleComponent type="60" id="{6015e680-66a8-5e1f-b074-ba3477622ea0}" />
+    <AppModuleComponent type="60" id="{57a16575-253c-57f0-b127-ecee45f8a3eb}" />
+    <AppModuleComponent type="60" id="{bef8f9fb-580f-565a-8d3f-d43cf5652db3}" />
+    <AppModuleComponent type="60" id="{1bf28ac4-ba97-5d60-92a6-b4be767aba32}" />
+    <AppModuleComponent type="60" id="{1ddfc12e-6861-50bf-a523-0c7dbbcfd18d}" />
+    <AppModuleComponent type="62" schemaName="rvb_DiscoveryToScope" />
+  </AppModuleComponents>
+  <LocalizedNames>
+    <LocalizedName description="Discovery to Scope" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Discovery, Claude assist proposals, human review and the draft statement of work." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

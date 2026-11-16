@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Dataverse plug-ins. Dataverse runs plug-ins on .NET Framework 4.6.2, in its sandbox.
+       Built as a plug-in package (.nupkg) so DiscoveryToScope.Core ships beside this assembly as a
+       dependency, with no merging and no strong-name key. -->
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>DiscoveryToScope.Plugins</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Andrea K. Cook</Authors>
+    <Description>Discovery to Scope review guards for Dataverse.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Dataverse provides the SDK at run time, so it is not packed. -->
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.60" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.PowerApps.MSBuild.Plugin" Version="2.15.1" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DiscoveryToScope.Core\DiscoveryToScope.Core.csproj" />
+  </ItemGroup>
+
+</Project>

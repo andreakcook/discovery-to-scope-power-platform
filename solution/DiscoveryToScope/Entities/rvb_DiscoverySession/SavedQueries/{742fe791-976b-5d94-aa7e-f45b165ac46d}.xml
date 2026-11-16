@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{742fe791-976b-5d94-aa7e-f45b165ac46d}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="rvb_name" select="1" icon="1" preview="1">
+        <row name="result" id="rvb_discoverysessionid">
+          <cell name="rvb_name" width="150" />
+          <cell name="rvb_account" width="150" />
+          <cell name="rvb_sessiondate" width="150" />
+          <cell name="rvb_sessionstatus" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="rvb_discoverysession">
+          <attribute name="rvb_name" />
+          <attribute name="rvb_account" />
+          <attribute name="rvb_sessiondate" />
+          <attribute name="rvb_sessionstatus" />
+          <attribute name="rvb_discoverysessionid" />
+          <order attribute="rvb_sessiondate" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Discovery Sessions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<environmentvariabledefinition schemaname="rvb_ScopeAssistFunctionKey">
+  <description default="The function key, held in Azure Key Vault. Set it as a Key Vault secret reference.">
+    <label description="The function key, held in Azure Key Vault. Set it as a Key Vault secret reference." languagecode="1033" />
+  </description>
+  <displayname default="Scope Assist Function Key">
+    <label description="Scope Assist Function Key" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <secretstore>1</secretstore>
+  <type>100000005</type>
+</environmentvariabledefinition>

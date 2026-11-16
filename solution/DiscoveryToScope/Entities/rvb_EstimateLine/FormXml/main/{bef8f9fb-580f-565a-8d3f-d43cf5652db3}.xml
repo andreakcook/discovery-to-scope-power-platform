@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{bef8f9fb-580f-565a-8d3f-d43cf5652db3}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{24d9d4ba-4533-5069-8985-02f4d5606ae0}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{715da618-a80e-5cd2-89c9-1edf799f4bc8}" columns="1">
+                  <labels>
+                    <label description="Estimate Line" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dfbb7f27-ecfc-56af-829a-cba1c26c277b}">
+                        <labels>
+                          <label description="Line Number" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="rvb_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6018315a-0dd1-5244-801d-cbd299efb73c}">
+                        <labels>
+                          <label description="Requirement" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_requirement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_requirement" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e0712422-1b55-5b02-ad0d-ac1347808b60}">
+                        <labels>
+                          <label description="Phase" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_phase" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_phase" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{94408f4c-0cc9-5806-a63d-eefc511f6d8c}">
+                        <labels>
+                          <label description="Role" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_role" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_role" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cf2ac658-a72e-50c7-8a00-1fa30847b48f}">
+                        <labels>
+                          <label description="Effort Size" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_effortsize" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_effortsize" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cd7ec26d-9741-51ce-9fb0-5aa1a6e76c33}">
+                        <labels>
+                          <label description="Hours" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_hours" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="rvb_hours" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d6211b13-277e-5a27-8df6-cdf6500c1c11}">
+                        <labels>
+                          <label description="Assumptions" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_assumptions" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_assumptions" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{7ab507cd-d626-5bf4-98c5-6cb471b06489}" columns="1">
+                  <labels>
+                    <label description="Review" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8626b0ff-7ebf-564d-9a5d-6bc7b27b37b4}">
+                        <labels>
+                          <label description="Source" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_source" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_source" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5c2c7ce4-a1df-5448-86ee-e5d5505b2bc1}">
+                        <labels>
+                          <label description="Review Status" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_reviewstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="rvb_reviewstatus" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6e043fb9-d461-564e-a2e4-2c2f7e7a1b74}">
+                        <labels>
+                          <label description="Reviewer Note" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_reviewernote" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="rvb_reviewernote" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f7eeafc6-5f2b-5f94-aff0-326f087451b1}">
+                        <labels>
+                          <label description="Approved By" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_approvedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_approvedby" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7dad51d4-8dc1-5201-bdf0-7c9a3f3c8a89}">
+                        <labels>
+                          <label description="Approved On" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_approvedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="rvb_approvedon" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b2db252f-406a-55ee-a3d8-2ad453ed9b8a}">
+                        <labels>
+                          <label description="Assist Run" languagecode="1033" />
+                        </labels>
+                        <control id="rvb_assistrun" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="rvb_assistrun" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Effort for one requirement: phase, role and size. Hours follow the size." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

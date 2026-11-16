@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build everything, including the .NET Framework plug-in package
+        run: dotnet build DiscoveryToScope.sln
+      - name: C# tests (guards, plug-in adapter, Claude assist, Dataverse requests, SOW, solution source)
+        run: dotnet test tests/DiscoveryToScope.Tests --no-build
+      - name: Fixture demo
+        run: dotnet run --project demo/DiscoveryToScope.Demo --no-build
+      - name: The demo leaves the sample SOW unchanged
+        run: git diff --exit-code docs/sample-sow.html
+      - name: Offline checks (solution spec, fixture, sample SOW, copy rules)
+        run: python -m unittest discover -s tests -v

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{fcbfaba2-92a7-5c5d-a9b1-5c86d28ea76a}" Name="Propose Requirements (Claude assist)" Description="Run from a discovery session in the model-driven app. Calls the Scope Assist function, which writes Claude's proposals as Drafts for a person to review." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/ProposeRequirementsClaudeAssist-FCBFABA2-92A7-5C5D-A9B1-5C86D28EA76A.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Propose Requirements (Claude assist)" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Run from a discovery session in the model-driven app. Calls the Scope Assist function, which writes Claude's proposals as Drafts for a person to review." />
+  </Descriptions>
+</Workflow>

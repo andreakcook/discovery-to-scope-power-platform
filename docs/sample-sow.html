@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Statement of work</title>
+<style>body{font-family:Helvetica,Arial,sans-serif;color:#33475B;background:#FAF8F4;font-size:11pt;line-height:1.45;margin:32px auto;max-width:860px;padding:0 16px;}h1{color:#16304A;font-size:22pt;margin:4px 0;}h2{color:#16304A;font-size:14pt;border-bottom:2px solid #22C0B2;padding-bottom:3px;margin-top:22px;}h3{color:#16304A;font-size:11.5pt;margin:14px 0 4px;}.eyebrow{text-transform:uppercase;letter-spacing:1px;font-size:8.5pt;color:#0D7A72;margin:0;}.meta{color:#636466;margin-top:0;}blockquote{font-size:13pt;font-style:italic;color:#16304A;border-left:4px solid #22C0B2;margin:8px 0;padding:4px 14px;}table{width:100%;border-collapse:collapse;margin:6px 0;}th{background:#F2EEE7;text-align:left;padding:5px 6px;font-size:9.5pt;}td{border-bottom:1px solid #E2DED6;padding:5px 6px;vertical-align:top;font-size:9.5pt;}.num{text-align:right;}.total td{font-weight:bold;border-top:2px solid #16304A;}.banner{background:#F2EEE7;border:1px solid #E2DED6;padding:6px 10px;font-size:9pt;}.footnote{font-size:8.5pt;color:#636466;}</style></head><body>
+<p class="eyebrow">Statement of work &middot; Version 1</p>
+<h1>Riverbend Community Association</h1>
+<p class="meta">Riverbend: Member and Program Operations on Power Platform</p>
+<h2>The question</h2>
+<p>The engagement starts with a question:</p>
+<blockquote>Whether we can open a ninth branch in 2028 without adding another layer of manual reporting. Every board packet takes two weeks to assemble, and I cannot tell the board which programs keep families coming back.</blockquote>
+<p>This document is the plan for answering it.</p>
+<h2>Where you are today</h2>
+<p>Membership and check-ins run in the membership system at the front desk. Program registration runs in a separate registration system. Gifts live in the fundraising database, and finance closes the month in the accounting system. Each branch keeps its own spreadsheet of program waitlists. A part-time data coordinator combines exports by hand each month.</p>
+<h2>What success looks like</h2>
+<p>Board packet in two days, not two weeks. Each household counted once across branches. Directors see a drop in visits within a week. Waitlist spots offered within 48 hours. Every scholarship decision logged with who approved it.</p>
+<h2>Scope</h2>
+<table><tr><th>Requirement</th><th>Priority</th><th>Fit</th></tr>
+<tr><td><strong>R1. One household record across all eight branches</strong><br/>Each family is one household in Dataverse with its members, home branch and membership type, so a family that uses Riverbend North and Riverbend Lakeside is counted once.</td><td>Must have</td><td>Configure</td></tr>
+<tr><td><strong>R2. Nightly membership and check-in feed into Dataverse</strong><br/>Members, households and check-ins from the membership system arrive in Dataverse every night, so directors see this week&#39;s visits without an export.</td><td>Must have</td><td>Build</td></tr>
+<tr><td><strong>R3. Find and merge duplicate households</strong><br/>Families who appear under different spellings across branches are matched and merged once, and new duplicates are caught when they are created.</td><td>Must have</td><td>Configure</td></tr>
+<tr><td><strong>R4. Monday branch scorecard for each director</strong><br/>Every branch director opens one page on Monday with members, visits, joins, program fill and families drifting away, for their branch only.</td><td>Must have</td><td>Standard</td></tr>
+<tr><td><strong>R5. Board packet built from the same numbers</strong><br/>The monthly board packet pulls membership, program and giving numbers from the same Power BI model the directors use, so it takes two days instead of two weeks.</td><td>Must have</td><td>Configure</td></tr>
+<tr><td><strong>R10. Branch-level access for about 40 staff</strong><br/>Directors see their own branch, the leadership team and finance lead see every branch, and the data coordinator can administer the environment.</td><td>Must have</td><td>Configure</td></tr>
+<tr><td><strong>R11. Train directors and grow the data coordinator into the admin</strong><br/>Each director learns the Monday scorecard and the drift list; the part-time data coordinator learns to run the environment day to day.</td><td>Must have</td><td>Standard</td></tr>
+<tr><td><strong>R6. Visit drift alert for branch directors</strong><br/>When a household&#39;s visits drop well below its usual pattern, the branch director gets a short list to call that week.</td><td>Should have</td><td>Configure</td></tr>
+<tr><td><strong>R7. Program waitlists in one place, with spots offered within 48 hours</strong><br/>Program waitlists move out of branch spreadsheets into Dataverse, and when a spot opens the next family is offered it within 48 hours.</td><td>Should have</td><td>Configure</td></tr>
+<tr><td><strong>R8. Scholarship requests with logged approvals</strong><br/>Families request financial assistance through one form; the branch director and the finance lead approve in the model-driven app, and every decision records who approved it and when.</td><td>Should have</td><td>Configure</td></tr>
+<tr><td><strong>R9. Show giving history on the household</strong><br/>Gifts from the fundraising database appear on the household record, so a director can thank a family that both attends and gives.</td><td>Should have</td><td>Build</td></tr>
+</table>
+<p class="footnote">Standard: works as shipped. Configure: setup with no code (tables, forms, views, flows). Build: custom code or an integration.</p>
+<h2>Not in this scope</h2>
+<p>These came up in discovery and matter. They belong somewhere else, or in a later phase:</p><ul>
+<li><strong>R12. Front-desk check-in stays in the membership system.</strong> Check-in stays where it is; the nightly feed (R2) brings visits into Dataverse, so the front desk changes nothing.</li>
+<li><strong>R13. Month-end close in the accounting system.</strong> Finance closes the month in the accounting system and that stays. Monthly totals for the board packet are entered once (R5).</li>
+<li><strong>R15. Volunteer scheduling.</strong> The leader called this a later step. It fits naturally once households and programs are live in Dataverse.</li>
+</ul>
+<h2>Phases and estimate</h2>
+<h3>Phase 1: Discover and Design</h3>
+<table><tr><th>Requirement</th><th>Role</th><th>Size</th><th class="num">Hours</th></tr>
+<tr><td>R1. One household record across all eight branches</td><td>Solution Architect</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R5. Board packet built from the same numbers</td><td>Solution Architect</td><td>S</td><td class="num">8</td></tr>
+<tr><td>R10. Branch-level access for about 40 staff</td><td>Solution Architect</td><td>S</td><td class="num">8</td></tr>
+<tr class="total"><td colspan="3">Phase total</td><td class="num">40</td></tr></table>
+<h3>Phase 2: Configure and Build</h3>
+<table><tr><th>Requirement</th><th>Role</th><th>Size</th><th class="num">Hours</th></tr>
+<tr><td>R1. One household record across all eight branches</td><td>Power Platform Maker</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R3. Find and merge duplicate households</td><td>Power Platform Maker</td><td>S</td><td class="num">8</td></tr>
+<tr><td>R4. Monday branch scorecard for each director</td><td>Power Platform Maker</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R5. Board packet built from the same numbers</td><td>Power Platform Maker</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R10. Branch-level access for about 40 staff</td><td>Power Platform Maker</td><td>S</td><td class="num">8</td></tr>
+<tr><td>R6. Visit drift alert for branch directors</td><td>Power Platform Maker</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R7. Program waitlists in one place, with spots offered within 48 hours</td><td>Power Platform Maker</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R8. Scholarship requests with logged approvals</td><td>Power Platform Maker</td><td>M</td><td class="num">24</td></tr>
+<tr class="total"><td colspan="3">Phase total</td><td class="num">160</td></tr></table>
+<h3>Phase 3: Data and Integration</h3>
+<table><tr><th>Requirement</th><th>Role</th><th>Size</th><th class="num">Hours</th></tr>
+<tr><td>R2. Nightly membership and check-in feed into Dataverse</td><td>Developer</td><td>L</td><td class="num">60</td></tr>
+<tr><td>R2. Nightly membership and check-in feed into Dataverse</td><td>Data Specialist</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R3. Find and merge duplicate households</td><td>Data Specialist</td><td>L</td><td class="num">60</td></tr>
+<tr><td>R7. Program waitlists in one place, with spots offered within 48 hours</td><td>Data Specialist</td><td>S</td><td class="num">8</td></tr>
+<tr><td>R9. Show giving history on the household</td><td>Developer</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R9. Show giving history on the household</td><td>Data Specialist</td><td>S</td><td class="num">8</td></tr>
+<tr class="total"><td colspan="3">Phase total</td><td class="num">184</td></tr></table>
+<h3>Phase 4: Train and Launch</h3>
+<table><tr><th>Requirement</th><th>Role</th><th>Size</th><th class="num">Hours</th></tr>
+<tr><td>R11. Train directors and grow the data coordinator into the admin</td><td>Trainer</td><td>M</td><td class="num">24</td></tr>
+<tr><td>R11. Train directors and grow the data coordinator into the admin</td><td>Power Platform Maker</td><td>S</td><td class="num">8</td></tr>
+<tr class="total"><td colspan="3">Phase total</td><td class="num">32</td></tr></table>
+<h3>Hours by role</h3><table><tr><th>Role</th><th class="num">Hours</th></tr>
+<tr><td>Solution Architect</td><td class="num">40</td></tr>
+<tr><td>Power Platform Maker</td><td class="num">168</td></tr>
+<tr><td>Developer</td><td class="num">84</td></tr>
+<tr><td>Data Specialist</td><td class="num">100</td></tr>
+<tr><td>Trainer</td><td class="num">24</td></tr>
+<tr class="total"><td>Total estimate</td><td class="num">416</td></tr></table>
+<h2>Assumptions</h2><ul>
+<li>Work happens in your Power Platform environment and your Azure subscription. Your team has access to every table, flow, app and line of code, and all of the data, from the first day.</li>
+<li>Your team names one decision maker for each phase and reviews each phase before the next one begins.</li>
+<li>Hours are estimates for planning. If what we learn in Discover and Design changes the scope, we revise this document together before work continues.</li>
+<li>Rates are applied in the commercial proposal, not in this document.</li>
+<li>The household model is agreed in one working session with the data coordinator and two branch directors.</li>
+<li>Household, member and branch fields only; no changes to how the front desk works.</li>
+<li>The membership system can produce a nightly export of members, households and check-ins in a stable format.</li>
+<li>Field mapping is confirmed with the data coordinator against one month of real exports.</li>
+<li>One-time cleanup covers current households across all eight branches; the data coordinator decides the hard cases.</li>
+<li>Matching on last name, address and phone is enough for new records.</li>
+<li>One dashboard design, filtered by branch, agreed with two directors before it is copied for all eight.</li>
+<li>The current board packet is the template; no new measures are invented.</li>
+<li>Monthly finance totals are entered by the finance lead, not integrated from the accounting system.</li>
+<li>About 40 users: eight directors, two admins, the finance lead and branch staff.</li>
+<li>Single sign-on is not part of this phase.</li>
+<li>Two live sessions for directors plus recorded walkthroughs; branch launches happen in two waves of four.</li>
+<li>Admin coaching for the data coordinator alongside the build, a few hours a week.</li>
+<li>Depends on the nightly check-in feed (R2). Thresholds are set with directors after two weeks of live data.</li>
+<li>Program registration itself stays in the registration system; Dataverse holds the waitlist and the offer.</li>
+<li>Current waitlist spreadsheets are loaded once, branch by branch.</li>
+<li>One approval path for all branches: branch director, then finance lead.</li>
+<li>A monthly summary (last gift, year-to-date total) is enough; individual gift records stay in the fundraising database.</li>
+<li>Households are matched to donors by name and address, and unmatched donors go to a review list.</li>
+</ul>
+<h2>How we work together</h2>
+<p>We build with your team, inside your environment, one phase at a time. Your staff see the work as it takes shape, test it against how they really work, and decide what moves forward. You own everything from day one. We stay in the work as it grows, and each process builds on the last.</p>
+<h2>Approval</h2>
+<p>Approved by Riverbend reviewer (demo) on November 12, 2026.</p>
+<p class="footnote">Every requirement and estimate line in this document was approved by a person. Proposals that were not approved do not appear. Generated November 12, 2026.</p>
+</body></html>
