@@ -8,6 +8,9 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NU5128: the plug-in package carries its assemblies the way Dataverse loads them, not in the
+         lib/net462 layout NuGet expects for a library, so newer SDKs flag the dependency group. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
     <PackageId>DiscoveryToScope.Plugins</PackageId>
     <Version>1.0.0</Version>
     <Authors>Andrea K. Cook</Authors>
