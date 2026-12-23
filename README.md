@@ -6,7 +6,7 @@
 **At a glance**
 
 **Try it live:** [Sample statement of work](https://andreakcook.github.io/discovery-to-scope-power-platform/docs/sample-sow.html)  
-**Stack:** Power Platform · Dataverse · Power Automate · Azure · C# · Claude  
+**Stack:** Power Platform · Dataverse · Power Automate · Azure · Entra ID · C# · Claude  
 **Tests:** 113 passing  
 **More builds:** [andreakcook.github.io](https://andreakcook.github.io)
 <!-- /portfolio:glance -->
