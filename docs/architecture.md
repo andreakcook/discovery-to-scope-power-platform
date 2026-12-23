@@ -63,7 +63,7 @@ The plug-ins sit under every write: the drafts the Function writes, a reviewer's
 
 | Component | Where | What it does |
 | --- | --- | --- |
-| Tables | `solution/DiscoveryToScope/Entities` | Discovery Session, Requirement, Estimate Line, Scope Document, Assist Run. Choice values start at 729100000 (publisher Riverbend Demo, prefix `rvb`). Auditing is on for every table. |
+| Tables | `solution/DiscoveryToScope/Entities` | Discovery Session, Requirement, Estimate Line, Scope Document, Assist Run. Choice values start at 729100000 (publisher Discovery to Scope Demo, prefix `rvb`). Auditing is on for every table. |
 | Model-driven app | `solution/DiscoveryToScope/AppModules`, `AppModuleSiteMaps`, each table's `FormXml` and `SavedQueries` | **Discovery to Scope** app. Site map in review order: 1. Discover, 2. Review, 3. Scope, Audit. Views **Requirements Waiting for Review** and **Estimate Lines Waiting for Review** list every Draft. The session form shows its requirements, scope documents and assist runs. |
 | Cloud flows | `solution/DiscoveryToScope/Workflows` | **Propose Requirements (Claude assist)** and **Generate Draft SOW**. Both run from the Flow menu on a selected session, read the person's Microsoft Entra object id, and call the Function. |
 | Environment variables | `solution/DiscoveryToScope/environmentvariabledefinitions` | The Function URL, and the function key as a Secret backed by Azure Key Vault. |
@@ -74,7 +74,7 @@ The plug-ins sit under every write: the drafts the Function writes, a reviewer's
 | Dataverse access | `src/DiscoveryToScope.Assist/Dataverse` | `DataverseScopeStore` over the Web API v9.2: reads, the drafts `$batch`, the run log, the scope document and its note. `DataverseHttp` adds the Entra token and the `CallerObjectId` header. |
 | Local store | `src/DiscoveryToScope.Assist/Local/LocalScopeStore.cs` | In-memory stand-in for Dataverse that runs the same guards at the same point in a save. Used by the demo and the tests. |
 | Azure Function | `src/DiscoveryToScope.Functions` | Isolated worker, two HTTP endpoints: `propose-scope` and `generate-sow`. Function-key authorization. |
-| Demo | `demo/DiscoveryToScope.Demo` | The Riverbend loop end to end in fixture mode; writes `docs/sample-sow.html`. |
+| Demo | `demo/DiscoveryToScope.Demo` | The sample loop end to end in fixture mode; writes `docs/sample-sow.html`. |
 
 ## Where each guardrail is enforced
 

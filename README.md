@@ -8,22 +8,20 @@
 **Try it live:** [Sample statement of work](https://andreakcook.github.io/discovery-to-scope-power-platform/docs/sample-sow.html)  
 **Stack:** Power Platform · Dataverse · Power Automate · Azure · Entra ID · C# · Claude  
 **Tests:** 113 passing  
-**More builds:** [andreakcook.github.io](https://andreakcook.github.io)
+**More solutions:** [andreakcook.github.io](https://andreakcook.github.io)
 <!-- /portfolio:glance -->
 
-## The problem and how we found it
+## The problem
 
-**The pain.** A good discovery conversation often becomes a scope late at night in a document, and the client cannot see how each line traces back to what they said.
+**What happens today.** A good discovery conversation often becomes a scope late at night in a document, and the client cannot see how each line traces back to what they said.
 
-**The discovery question that surfaces it.** "Right now, when a discovery call ends, how does what the client said become the estimate they sign?"
+**The question to ask.** "Right now, when a discovery call ends, how does what the client said become the estimate they sign?"
 
-**The answer, in one line.** A Dataverse app where Claude, reached through Microsoft Foundry, drafts requirements and estimate lines, and only what a person approves reaches the statement of work.
+**What this does about it.** A Dataverse app where Claude, reached through Microsoft Foundry, drafts requirements and estimate lines, and only what a person approves reaches the statement of work.
 
-The longer version:
+[Discovery to Scope](https://github.com/andreakcook/discovery-to-scope) answers this question on Salesforce. This repo is the same design rebuilt on Microsoft: Dataverse tables, a model-driven app, Power Automate cloud flows, Dataverse plug-ins and an Azure Function that calls Claude on Microsoft Foundry. It uses the same sample conversation with a multi-branch community nonprofit and the same stored Claude reply, so both versions arrive at the same 416 approved hours. Modeled on real finance and operations work. Sample data throughout, so client information stays private.
 
-[Discovery to Scope](https://github.com/andreakcook/discovery-to-scope) answers this question on Salesforce. This repo is the same design rebuilt on Microsoft: Dataverse tables, a model-driven app, Power Automate cloud flows, Dataverse plug-ins and an Azure Function that calls Claude on Microsoft Foundry. It uses the same fictional Riverbend Community Association conversation and the same stored Claude reply, so both versions arrive at the same 416 approved hours.
-
-The point is the comparison. One design, two platforms, the same five guardrails enforced in code on both, and an honest account of where each platform needed something different.
+Building it twice shows how the platforms compare. The same five guardrails are enforced in code on both, and the notes say where each platform needed something different.
 
 ## How it works
 
@@ -36,11 +34,11 @@ Every save to these tables, from the app, the Function, an import or the Web API
 
 ## What you'll see
 
-The fixture demo runs the whole loop for Riverbend with no Azure subscription, no Dataverse environment and no key. Claude assist proposes 15 requirements and 21 estimate lines; the reviewer approves 14 requirements, declines one (a member mobile app the leader named as next year), and approves a scope of 416 hours across four phases. Along the way the demo tries each thing the guards refuse and prints the refusal.
+The fixture demo runs the whole loop with no Azure subscription, no Dataverse environment and no key. Claude assist proposes 15 requirements and 21 estimate lines; the reviewer approves 14 requirements, declines one (a member mobile app the leader named as next year), and approves a scope of 416 hours across four phases. Along the way the demo tries each thing the guards refuse and prints the refusal.
 
 ![The statement of work the demo renders: the client's question first, then scope](docs/images/01-sample-sow.png)
 
-- [docs/sample-sow.html](docs/sample-sow.html): the statement of work the demo renders
+- [docs/sample-sow.html](docs/sample-sow.html): the statement of work the demo renders, with the approval stamp left off this sample
 
 ```bash
 dotnet run --project demo/DiscoveryToScope.Demo
@@ -95,7 +93,7 @@ Set by the Function app setting `SCOPE_ASSIST_MODE` (see `.env.example`):
 - **Fixture (default).** Returns the stored reply embedded in the assist library, so the demo and the tests run with no Azure subscription and no key. It is the Salesforce fixture with Power Platform wording, written for the demo in the exact shape the live call returns; it was not captured from Claude. It goes through the same validation and the same Draft-only write path as a live reply, so every session gets the same 15 proposals in this mode.
 - **Live.** One call to Claude (`claude-opus-5-5`) deployed in Microsoft Foundry, with structured outputs. Set `FOUNDRY_RESOURCE` to the Foundry resource name. The Function signs in with its managed identity, so no API key is configured anywhere. Live mode is tested against a recorded HTTP exchange only; it has not been run against Foundry.
 
-## Salesforce vs Power Platform, for this build
+## Salesforce vs Power Platform, for this solution
 
 | Concept | Salesforce ([discovery-to-scope](https://github.com/andreakcook/discovery-to-scope)) | Power Platform (this repo) |
 | --- | --- | --- |
@@ -156,7 +154,7 @@ Then: upload `src/DiscoveryToScope.Plugins/bin/Debug/DiscoveryToScope.Plugins.1.
 
 ## Taking it to production
 
-Simplified for the sample build:
+Simplified for this sample:
 
 - Fixture mode returns the same stored reply for every session.
 - The demo plays the reviewer, so one user approves everything. There is no separation yet between who runs the assist and who approves.
@@ -188,11 +186,11 @@ A rollout would add:
 | `src/DiscoveryToScope.Functions` | The Azure Function the flows call |
 | `deploy/plugin-steps.json` | The plug-in step registrations |
 | `demo/DiscoveryToScope.Demo` | The fixture demo that writes `docs/sample-sow.html` |
-| `seed/riverbend-session.json` | The Riverbend discovery session, the same conversation the Salesforce version seeds |
+| `seed/sample-session.json` | The sample discovery session, the same conversation the Salesforce version seeds |
 | `tests` | C# tests (`dotnet test tests/DiscoveryToScope.Tests`) and offline checks (`python3 -m unittest discover -s tests`) |
 | `docs` | Architecture, decisions, the sample statement of work and its screenshot |
 
-The publisher is Riverbend Demo, prefix `rvb`. Choice values start at 729100000.
+The publisher is Discovery to Scope Demo, prefix `rvb`. Choice values start at 729100000.
 
 ---
 

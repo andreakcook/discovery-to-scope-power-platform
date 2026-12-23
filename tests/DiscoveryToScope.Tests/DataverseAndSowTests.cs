@@ -12,7 +12,7 @@ namespace DiscoveryToScope.Tests;
 /// <summary>The Web API requests DataverseScopeStore sends, checked against a recording handler. No environment is called.</summary>
 public class DataverseScopeStoreTests
 {
-    private static readonly Uri Environment = new("https://riverbend-demo.crm.dynamics.com/");
+    private static readonly Uri Environment = new("https://sample-demo.crm.dynamics.com/");
 
     private sealed class Recorder(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
     {
@@ -53,7 +53,7 @@ public class DataverseScopeStoreTests
             Assert.Equal(caller.ToString(), sent.Request.Headers.GetValues("CallerObjectId").Single());
             Assert.Equal("Bearer entra-token", sent.Request.Headers.Authorization!.ToString());
             Assert.False(sent.Request.Headers.Contains("x-api-key"));
-            Assert.StartsWith("https://riverbend-demo.crm.dynamics.com/api/data/v9.2/", sent.Request.RequestUri!.ToString());
+            Assert.StartsWith("https://sample-demo.crm.dynamics.com/api/data/v9.2/", sent.Request.RequestUri!.ToString());
         });
         Assert.Contains("rvb_source eq 729100000 and rvb_reviewstatus eq 729100000", Uri.UnescapeDataString(recorder.Requests[0].Request.RequestUri!.ToString()));
     }
@@ -66,7 +66,7 @@ public class DataverseScopeStoreTests
         var body = await batch.ReadAsStringAsync();
 
         Assert.Single(batch);
-        Assert.Equal(15, System.Text.RegularExpressions.Regex.Matches(body, "POST https://riverbend-demo.crm.dynamics.com/api/data/v9.2/rvb_requirements HTTP/1.1").Count);
+        Assert.Equal(15, System.Text.RegularExpressions.Regex.Matches(body, "POST https://sample-demo.crm.dynamics.com/api/data/v9.2/rvb_requirements HTTP/1.1").Count);
         var payloads = body.Split('\n').Where(line => line.StartsWith('{')).Select(line => JsonNode.Parse(line)!).ToList();
         Assert.Equal(15, payloads.Count);
         Assert.All(payloads, payload =>
@@ -106,7 +106,7 @@ public class DataverseScopeStoreTests
             " \"rvb_requirement_estimateline\": [{\"rvb_phase\": 729100001, \"rvb_role\": 729100001, \"rvb_effortsize\": 729100001, \"rvb_hours\": 24, \"rvb_reviewstatus\": 729100001}]}," +
             "{\"rvb_name\": \"Declined\", \"rvb_proposalkey\": \"R2\", \"rvb_priority\": 729100002, \"rvb_fit\": 729100002, \"rvb_reviewstatus\": 729100002," +
             " \"rvb_requirement_estimateline\": [{\"rvb_phase\": 729100001, \"rvb_role\": 729100002, \"rvb_effortsize\": 729100002, \"rvb_hours\": 60, \"rvb_reviewstatus\": 729100002}]}]}")!;
-        var sow = DataverseScopeStore.ToSowDocument(doc, new DiscoverySession { Organization = "Riverbend Community Association" }, requirements);
+        var sow = DataverseScopeStore.ToSowDocument(doc, new DiscoverySession { Organization = "Multi-branch community nonprofit" }, requirements);
         var renderer = new SowRenderer(sow);
         Assert.Equal(24m, renderer.TotalHours());
         var html = renderer.Render();
@@ -120,60 +120,60 @@ public class StatementOfWorkTests
     [Fact]
     public async Task OnlyApprovedItemsReachTheStatementOfWork()
     {
-        var riverbend = new Riverbend();
-        await riverbend.ProposeFromFixture();
-        riverbend.ReviewAll();
-        var sow = await new ScopeDocumentService(riverbend.Store, riverbend.Clock.Now).GenerateAsync(riverbend.SessionId);
+        var sampleSession = new SampleSession();
+        await sampleSession.ProposeFromFixture();
+        sampleSession.ReviewAll();
+        var sow = await new ScopeDocumentService(sampleSession.Store, sampleSession.Clock.Now).GenerateAsync(sampleSession.SessionId);
 
         Assert.Equal(416m, sow.TotalHours);
         Assert.True(sow.Html.IndexOf("The question", StringComparison.Ordinal) < sow.Html.IndexOf("<h2>Scope</h2>", StringComparison.Ordinal));
         Assert.DoesNotContain("Member self-service mobile app", sow.Html);
         Assert.Contains("Draft for review. Not yet approved.", sow.Html);
-        Assert.Single(riverbend.Store.Notes);
+        Assert.Single(sampleSession.Store.Notes);
     }
 
     [Fact]
     public async Task AnApprovedScopeIsNeverRewrittenAndRegeneratingStartsVersionTwo()
     {
-        var riverbend = new Riverbend();
-        await riverbend.ProposeFromFixture();
-        riverbend.ReviewAll();
-        var service = new ScopeDocumentService(riverbend.Store, riverbend.Clock.Now);
-        var first = await service.GenerateAsync(riverbend.SessionId);
-        riverbend.Store.Update(Schema.ScopeDocument.Table, first.ScopeDocumentId, new() { [Schema.ScopeDocument.Status] = Values.Scope(Choices.InReview) }, riverbend.Reviewer);
-        riverbend.Store.Update(Schema.ScopeDocument.Table, first.ScopeDocumentId, new() { [Schema.ScopeDocument.Status] = Values.Scope(Choices.Approved) }, riverbend.Reviewer);
+        var sampleSession = new SampleSession();
+        await sampleSession.ProposeFromFixture();
+        sampleSession.ReviewAll();
+        var service = new ScopeDocumentService(sampleSession.Store, sampleSession.Clock.Now);
+        var first = await service.GenerateAsync(sampleSession.SessionId);
+        sampleSession.Store.Update(Schema.ScopeDocument.Table, first.ScopeDocumentId, new() { [Schema.ScopeDocument.Status] = Values.Scope(Choices.InReview) }, sampleSession.Reviewer);
+        sampleSession.Store.Update(Schema.ScopeDocument.Table, first.ScopeDocumentId, new() { [Schema.ScopeDocument.Status] = Values.Scope(Choices.Approved) }, sampleSession.Reviewer);
 
-        var second = await service.GenerateAsync(riverbend.SessionId);
+        var second = await service.GenerateAsync(sampleSession.SessionId);
 
         Assert.NotEqual(first.ScopeDocumentId, second.ScopeDocumentId);
         Assert.Equal(2, second.Version);
-        var approved = riverbend.Store.Get(Schema.ScopeDocument.Table, first.ScopeDocumentId);
+        var approved = sampleSession.Store.Get(Schema.ScopeDocument.Table, first.ScopeDocumentId);
         Assert.Equal(Values.Scope(Choices.Approved), approved[Schema.ScopeDocument.Status]);
-        Assert.Equal(riverbend.Reviewer, approved[Schema.ScopeDocument.ApprovedBy]);
+        Assert.Equal(sampleSession.Reviewer, approved[Schema.ScopeDocument.ApprovedBy]);
     }
 
     [Fact]
     public async Task RegeneratingAScopeInReviewSendsItBackToDraft()
     {
-        var riverbend = new Riverbend();
-        await riverbend.ProposeFromFixture();
-        riverbend.ReviewAll();
-        var service = new ScopeDocumentService(riverbend.Store, riverbend.Clock.Now);
-        var first = await service.GenerateAsync(riverbend.SessionId);
-        riverbend.Store.Update(Schema.ScopeDocument.Table, first.ScopeDocumentId, new() { [Schema.ScopeDocument.Status] = Values.Scope(Choices.InReview) }, riverbend.Reviewer);
-        var again = await service.GenerateAsync(riverbend.SessionId);
+        var sampleSession = new SampleSession();
+        await sampleSession.ProposeFromFixture();
+        sampleSession.ReviewAll();
+        var service = new ScopeDocumentService(sampleSession.Store, sampleSession.Clock.Now);
+        var first = await service.GenerateAsync(sampleSession.SessionId);
+        sampleSession.Store.Update(Schema.ScopeDocument.Table, first.ScopeDocumentId, new() { [Schema.ScopeDocument.Status] = Values.Scope(Choices.InReview) }, sampleSession.Reviewer);
+        var again = await service.GenerateAsync(sampleSession.SessionId);
         Assert.Equal(first.ScopeDocumentId, again.ScopeDocumentId);
-        Assert.Equal(Values.Scope(Choices.Draft), riverbend.Store.Get(Schema.ScopeDocument.Table, first.ScopeDocumentId)[Schema.ScopeDocument.Status]);
+        Assert.Equal(Values.Scope(Choices.Draft), sampleSession.Store.Get(Schema.ScopeDocument.Table, first.ScopeDocumentId)[Schema.ScopeDocument.Status]);
     }
 
     [Fact]
     public void TheSampleInDocsShowsTheApprovedScope()
     {
-        var html = File.ReadAllText(Path.Combine(Riverbend.RepoRoot(), "docs", "sample-sow.html"));
+        var html = File.ReadAllText(Path.Combine(SampleSession.RepoRoot(), "docs", "sample-sow.html"));
         Assert.Contains("<td>Total estimate</td><td class=\"num\">416</td>", html);
-        Assert.Contains("Approved by", html);
+        Assert.DoesNotContain("Approved by", html);
         Assert.DoesNotContain("Member self-service mobile app", html);
-        Assert.Contains("R14", File.ReadAllText(Path.Combine(Riverbend.RepoRoot(), "seed", "riverbend-session.json")));
+        Assert.Contains("R14", File.ReadAllText(Path.Combine(SampleSession.RepoRoot(), "seed", "sample-session.json")));
     }
 
     [Fact]
@@ -183,7 +183,7 @@ public class StatementOfWorkTests
 /// <summary>The solution source and the code name the same choices, columns and relationships.</summary>
 public class SolutionSourceTests
 {
-    private static readonly string Solution = Path.Combine(Riverbend.RepoRoot(), "solution", "DiscoveryToScope");
+    private static readonly string Solution = Path.Combine(SampleSession.RepoRoot(), "solution", "DiscoveryToScope");
 
     private static XElement Entity(string schemaName) => XElement.Load(Path.Combine(Solution, "Entities", schemaName, "Entity.xml"));
 
@@ -267,7 +267,7 @@ public class SolutionSourceTests
         Assert.Contains(flows, flow => flow.Contains("/propose-scope"));
         Assert.Contains(flows, flow => flow.Contains("/generate-sow"));
         Assert.All(flows, flow => Assert.Contains("callerObjectId", flow));
-        var functions = File.ReadAllText(Path.Combine(Riverbend.RepoRoot(), "src", "DiscoveryToScope.Functions", "ScopeFunctions.cs"));
+        var functions = File.ReadAllText(Path.Combine(SampleSession.RepoRoot(), "src", "DiscoveryToScope.Functions", "ScopeFunctions.cs"));
         Assert.Contains("Route = \"propose-scope\"", functions);
         Assert.Contains("Route = \"generate-sow\"", functions);
     }

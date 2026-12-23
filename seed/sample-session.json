@@ -1,9 +1,9 @@
 {
-  "_comment": "The fictional Riverbend Community Association discovery session, the same conversation the Salesforce version seeds (scripts/apex/seed_riverbend.apex there). Two platform words differ: the feed lands in Dataverse, and the coordinator grows into the Power Platform admin role.",
-  "organization": "Riverbend Community Association",
-  "engagement": "Riverbend: Member and Program Operations on Power Platform",
-  "datasetId": "DTS-RIVERBEND-S1",
-  "name": "Discovery with the Riverbend leadership team",
+  "_comment": "The sample discovery session, the same conversation the Salesforce version seeds (scripts/apex/seed_sample.apex there). Two platform words differ: the feed lands in Dataverse, and the coordinator grows into the Power Platform admin role.",
+  "organization": "Multi-branch community nonprofit",
+  "engagement": "Member and Program Operations on Power Platform",
+  "datasetId": "DTS-SAMPLE-S1",
+  "name": "Discovery with the leadership team",
   "sessionDate": "2026-11-04",
   "status": "Complete",
   "leaderQuestion": "Whether we can open a ninth branch in 2028 without adding another layer of manual reporting. Every board packet takes two weeks to assemble, and I cannot tell the board which programs keep families coming back.",
@@ -12,9 +12,9 @@
   "pains": "Two weeks each month combining exports for the board packet. Families appear more than once under different spellings across branches. Directors learn a family has drifted away when the renewal does not come in. Waitlists live in spreadsheets, so open spots sit unfilled. Scholarship decisions are made on paper.",
   "systemsInUse": "Membership and check-in system; program registration system; fundraising database; accounting system; email marketing tool; shared spreadsheets.",
   "successMeasures": "Board packet in two days, not two weeks. Each household counted once across branches. Directors see a drop in visits within a week. Waitlist spots offered within 48 hours. Every scholarship decision logged with who approved it.",
-  "notes": "Eight branches: Riverbend North, Lakeside, Downtown, Eastgate, Westbrook, Hillcrest, Southpoint and Millbrook.\nFront-desk check-in stays in the membership system. Staff know it and it works; a nightly feed into Dataverse is fine.\nFinance asked whether month-end close should move. Answer for now: no. Finance will enter monthly totals for the board packet.\nA member mobile app came up. The CEO said next year, and not part of this decision.\nAbout 300 active volunteers are scheduled in spreadsheets. The CEO called it a later step.\nRoughly 40 staff need access: eight branch directors, two admins, the finance lead and branch staff.\nThe part-time data coordinator wants to grow into the Power Platform admin role.\nThe board approves the budget in January, so the scope needs to be ready before then.",
+  "notes": "Eight branches: North, Lakeside, Downtown, Eastgate, Westbrook, Hillcrest, Southpoint and Millbrook.\nFront-desk check-in stays in the membership system. Staff know it and it works; a nightly feed into Dataverse is fine.\nFinance asked whether month-end close should move. Answer for now: no. Finance will enter monthly totals for the board packet.\nA member mobile app came up. The CEO said next year, and not part of this decision.\nAbout 300 active volunteers are scheduled in spreadsheets. The CEO called it a later step.\nRoughly 40 staff need access: eight branch directors, two admins, the finance lead and branch staff.\nThe part-time data coordinator wants to grow into the Power Platform admin role.\nThe board approves the budget in January, so the scope needs to be ready before then.",
   "review": {
-    "reviewer": "Riverbend reviewer (demo)",
+    "reviewer": "Demo reviewer",
     "declinedKey": "R14",
     "declinedNote": "The CEO named the member app as next year, not part of this decision. Revisit after the household record is live.",
     "declinedLineNote": "Requirement declined."

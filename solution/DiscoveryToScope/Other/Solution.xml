@@ -6,17 +6,17 @@
       <LocalizedName description="Discovery to Scope" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Discovery sessions, Claude assist proposals, human review and the draft statement of work, for the fictional Riverbend Community Association." languagecode="1033" />
+      <Description description="Discovery sessions, Claude assist proposals, human review and the draft statement of work, for a sample community nonprofit." languagecode="1033" />
     </Descriptions>
     <Version>1.0.0.0</Version>
     <Managed>0</Managed>
     <Publisher>
-      <UniqueName>RiverbendDemo</UniqueName>
+      <UniqueName>DiscoveryToScopeDemo</UniqueName>
       <LocalizedNames>
-        <LocalizedName description="Riverbend Demo" languagecode="1033" />
+        <LocalizedName description="Discovery to Scope Demo" languagecode="1033" />
       </LocalizedNames>
       <Descriptions>
-        <Description description="Publisher for the fictional Riverbend Community Association demo." languagecode="1033" />
+        <Description description="Publisher for the Discovery to Scope demo." languagecode="1033" />
       </Descriptions>
       <EMailAddress xsi:nil="true"></EMailAddress>
       <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>

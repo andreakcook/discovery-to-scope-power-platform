@@ -3,7 +3,7 @@
     {
       "key": "R1",
       "title": "One household record across all eight branches",
-      "description": "Each family is one household in Dataverse with its members, home branch and membership type, so a family that uses Riverbend North and Riverbend Lakeside is counted once.",
+      "description": "Each family is one household in Dataverse with its members, home branch and membership type, so a family that uses the North and Lakeside branches is counted once.",
       "type": "Membership",
       "priority": "Must have",
       "fit": "Configure",

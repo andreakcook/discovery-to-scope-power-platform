@@ -3,14 +3,14 @@ using DiscoveryToScope.Assist;
 using DiscoveryToScope.Assist.Local;
 using DiscoveryToScope.Core;
 
-// The Riverbend discovery-to-scope loop, end to end, in fixture mode: no Dataverse environment,
+// The discovery-to-scope loop on the sample session, end to end, in fixture mode: no Dataverse environment,
 // no Azure, no key. Every save goes through the same guards the Dataverse plug-ins run.
-// Writes the statement of work to docs/sample-sow.html.
+// Writes the statement of work to docs/sample-sow.html, with the approval stamp left off the published sample.
 //
 //   dotnet run --project demo/DiscoveryToScope.Demo
 
 var repoRoot = FindRepoRoot();
-var seed = JsonDocument.Parse(File.ReadAllText(Path.Combine(repoRoot, "seed", "riverbend-session.json"))).RootElement;
+var seed = JsonDocument.Parse(File.ReadAllText(Path.Combine(repoRoot, "seed", "sample-session.json"))).RootElement;
 string Text(string name) => seed.GetProperty(name).GetString()!;
 
 // A clock that starts at the same moment and ticks one second per read, so every run prints the same dates.
@@ -102,7 +102,7 @@ store.Update(Schema.ScopeDocument.Table, final.ScopeDocumentId, Status(Choices.S
 store.Update(Schema.ScopeDocument.Table, final.ScopeDocumentId, Status(Choices.ScopeStatus, Choices.Approved), reviewer);
 Say($"4. {final.Message} Moved to In Review, then Approved.");
 
-var html = new SowRenderer(await store.LoadSowAsync(final.ScopeDocumentId)).Render();
+var html = new SowRenderer(await store.LoadSowAsync(final.ScopeDocumentId)).Render(includeApproval: false);
 var output = Path.Combine(repoRoot, "docs", "sample-sow.html");
 File.WriteAllText(output, html + "\n");
 Say($"   Statement of work written to {Path.GetRelativePath(repoRoot, output)} ({final.TotalHours:0} hours).");

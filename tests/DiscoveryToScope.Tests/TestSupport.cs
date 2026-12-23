@@ -32,20 +32,20 @@ public static class Values
     public static readonly int Person = Choices.Source.Value(Choices.Person);
 }
 
-/// <summary>The Riverbend session in a local store, ready for Claude assist.</summary>
-public sealed class Riverbend
+/// <summary>The sample session in a local store, ready for Claude assist.</summary>
+public sealed class SampleSession
 {
-    public Riverbend(EffortHours? hours = null)
+    public SampleSession(EffortHours? hours = null)
     {
         Clock = new TickingClock(new DateTime(2026, 11, 12, 15, 0, 0, DateTimeKind.Utc));
         Store = new LocalScopeStore(Clock.Now, hours);
         Reviewer = Store.AddUser("Test Reviewer");
         Store.CallerId = Reviewer;
-        var account = Store.AddAccount("Riverbend Community Association");
+        var account = Store.AddAccount("Multi-branch community nonprofit");
         SessionId = Store.CreateSession(account, new Dictionary<string, object?>
         {
-            [Schema.Session.Name] = "Discovery with the Riverbend leadership team",
-            [Schema.Session.Engagement] = "Riverbend: Member and Program Operations on Power Platform",
+            [Schema.Session.Name] = "Discovery with the leadership team",
+            [Schema.Session.Engagement] = "Member and Program Operations on Power Platform",
             [Schema.Session.LeaderQuestion] = "Whether we can open a ninth branch in 2028 without adding another layer of manual reporting.",
             [Schema.Session.CurrentState] = "Membership and check-ins run in the membership system at the front desk.",
             [Schema.Session.SuccessMeasures] = "Board packet in two days, not two weeks.",

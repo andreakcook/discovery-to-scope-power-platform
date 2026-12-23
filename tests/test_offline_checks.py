@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "src" / "DiscoveryToScope.Assist" / "Fixtures" / "scope-assist-fixture.json"
 SAMPLE = ROOT / "docs" / "sample-sow.html"
-DECLINED_IN_SEED = json.loads((ROOT / "seed" / "riverbend-session.json").read_text())["review"]["declinedKey"]
+DECLINED_IN_SEED = json.loads((ROOT / "seed" / "sample-session.json").read_text())["review"]["declinedKey"]
 
 
 def generator():
@@ -118,7 +118,7 @@ class CopyRules(unittest.TestCase):
               r"\bhand ?off\b", r"\bhanded off\b", r"\bsmall\b", r"\bmid-market\b", r"\b2n2\b", r"\bexpert", r"\bseamless"]
 
     def reader_facing_files(self):
-        files = [ROOT / "README.md", FIXTURE, SAMPLE, ROOT / "seed" / "riverbend-session.json"]
+        files = [ROOT / "README.md", FIXTURE, SAMPLE, ROOT / "seed" / "sample-session.json"]
         files += sorted((ROOT / "docs").glob("*.md"))
         files += sorted(f for f in (ROOT / "src").rglob("*.cs") if "/obj/" not in str(f) and "/bin/" not in str(f))
         files += sorted((ROOT / "demo").rglob("Program.cs"))

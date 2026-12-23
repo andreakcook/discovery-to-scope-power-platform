@@ -85,7 +85,7 @@ namespace DiscoveryToScope.Core
 
         public decimal TotalHours() => ApprovedLines().Sum(pair => pair.Line.Hours ?? 0m);
 
-        public string Render()
+        public string Render(bool includeApproval = true)
         {
             var approved = doc.Status == Choices.Approved;
             var question = string.IsNullOrWhiteSpace(doc.ClientQuestion) ? "(not captured)" : doc.ClientQuestion!;
@@ -120,6 +120,16 @@ namespace DiscoveryToScope.Core
                 "test it against how they really work, and decide what moves forward. You own everything from day one. " +
                 "We stay in the work as it grows, and each process builds on the last.</p>");
 
+            if (includeApproval)
+            {
+                AppendApproval(html, approved);
+            }
+            html.Add("</body></html>");
+            return string.Join("\n", html);
+        }
+
+        private void AppendApproval(List<string> html, bool approved)
+        {
             html.Add("<h2>Approval</h2>");
             if (approved && doc.ApprovedOn != null)
             {
@@ -132,8 +142,6 @@ namespace DiscoveryToScope.Core
             html.Add("<p class=\"footnote\">Every requirement and estimate line in this document was approved by a person. " +
                 "Proposals that were not approved do not appear." +
                 (doc.GeneratedOn == null ? "" : " Generated " + Esc(FormatDate(doc.GeneratedOn.Value)) + ".") + "</p>");
-            html.Add("</body></html>");
-            return string.Join("\n", html);
         }
 
         private IEnumerable<ApprovedLine> ApprovedLines() =>

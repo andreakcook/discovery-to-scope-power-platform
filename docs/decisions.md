@@ -1,6 +1,6 @@
 # Decisions
 
-The choices that shape this build, and what each one costs. The code that carries each decision is named in backticks.
+The choices that shape this solution, and what each one costs. The code that carries each decision is named in backticks.
 
 ## 1. Guard rules in synchronous plug-ins, not business rules or flows
 

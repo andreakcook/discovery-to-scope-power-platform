@@ -97,7 +97,7 @@ public class AssistPromptTests
     [Fact]
     public void ThePromptOpensWithTheClientsQuestionAndMarksGaps()
     {
-        var prompt = AssistPrompt.UserPrompt(new DiscoverySession { Name = "Session", Organization = "Riverbend", LeaderQuestion = "Can we open a ninth branch?" });
+        var prompt = AssistPrompt.UserPrompt(new DiscoverySession { Name = "Session", Organization = "Community nonprofit", LeaderQuestion = "Can we open a ninth branch?" });
         Assert.Contains("Opening question: " + AssistPrompt.OpeningQuestion, prompt);
         Assert.Contains("Answer: Can we open a ninth branch?", prompt);
         Assert.Contains("Pains: (not captured)", prompt);
@@ -178,12 +178,12 @@ public class ScopeAssistServiceTests
     [Fact]
     public async Task ClaudeProposalsLandAsDraftsWithNoApprover()
     {
-        var riverbend = new Riverbend();
-        var result = await riverbend.ProposeFromFixture();
+        var sampleSession = new SampleSession();
+        var result = await sampleSession.ProposeFromFixture();
 
         Assert.True(result.Success);
         Assert.Equal((15, 21), (result.RequirementsProposed, result.EstimateLinesProposed));
-        var drafts = riverbend.Requirements().Concat(riverbend.Lines()).ToList();
+        var drafts = sampleSession.Requirements().Concat(sampleSession.Lines()).ToList();
         Assert.Equal(36, drafts.Count);
         Assert.All(drafts, row =>
         {
@@ -193,35 +193,35 @@ public class ScopeAssistServiceTests
             Assert.Equal(result.RunId, row[Schema.Review.AssistRun]);
         });
         // 416 approved hours in the seeded review, plus 68 for R14 (L and S), which the reviewer declines.
-        Assert.Equal(416m + 68m, riverbend.Lines().Sum(row => (decimal)row[Schema.EstimateLine.Hours]!));
+        Assert.Equal(416m + 68m, sampleSession.Lines().Sum(row => (decimal)row[Schema.EstimateLine.Hours]!));
     }
 
     [Fact]
     public async Task EveryRunIsLoggedWithWhoRanItAndTheOutcome()
     {
-        var riverbend = new Riverbend();
-        await riverbend.ProposeFromFixture();
-        var second = await riverbend.ProposeFromFixture();
+        var sampleSession = new SampleSession();
+        await sampleSession.ProposeFromFixture();
+        var second = await sampleSession.ProposeFromFixture();
 
         Assert.Equal(ScopeAssistService.Refused, second.Outcome);
         Assert.Contains("36 Claude proposals from an earlier run are still waiting for review", second.Message);
-        var runs = riverbend.Store.Rows(Schema.AssistRun.Table).OrderBy(row => (int?)row["sequence"]).ToList();
+        var runs = sampleSession.Store.Rows(Schema.AssistRun.Table).OrderBy(row => (int?)row["sequence"]).ToList();
         Assert.Equal(2, runs.Count);
         Assert.Equal(Choices.RunOutcome.Value("Success"), runs[0][Schema.AssistRun.Outcome]);
         Assert.Equal(Choices.RunOutcome.Value("Refused"), runs[1][Schema.AssistRun.Outcome]);
-        Assert.All(runs, run => Assert.Equal(riverbend.Reviewer, run[Schema.AssistRun.RunBy]));
-        Assert.Equal(36, riverbend.Requirements().Count + riverbend.Lines().Count);
+        Assert.All(runs, run => Assert.Equal(sampleSession.Reviewer, run[Schema.AssistRun.RunBy]));
+        Assert.Equal(36, sampleSession.Requirements().Count + sampleSession.Lines().Count);
     }
 
     [Fact]
     public async Task ABadReplyWritesNothing()
     {
-        var riverbend = new Riverbend();
+        var sampleSession = new SampleSession();
         var reply = FixtureAssistClient.ReadEmbeddedFixture().Replace("\"fit\": \"Configure\"", "\"fit\": \"Somewhat\"");
-        var result = await new ScopeAssistService(riverbend.Store, new FixtureAssistClient(reply)).ProposeAsync(riverbend.SessionId, riverbend.Reviewer);
+        var result = await new ScopeAssistService(sampleSession.Store, new FixtureAssistClient(reply)).ProposeAsync(sampleSession.SessionId, sampleSession.Reviewer);
         Assert.Equal(ScopeAssistService.Failed, result.Outcome);
-        Assert.Empty(riverbend.Requirements());
-        Assert.Single(riverbend.Store.Rows(Schema.AssistRun.Table));
+        Assert.Empty(sampleSession.Requirements());
+        Assert.Single(sampleSession.Store.Rows(Schema.AssistRun.Table));
     }
 
     [Theory]
@@ -229,12 +229,12 @@ public class ScopeAssistServiceTests
     [InlineData(false)]
     public async Task ARefusalOrANetworkErrorIsLoggedAsFailed(bool refusal)
     {
-        var riverbend = new Riverbend();
+        var sampleSession = new SampleSession();
         Exception error = refusal ? new ProposalException("Claude declined this request. No proposals were created.") : new HttpRequestException("timeout");
-        var result = await new ScopeAssistService(riverbend.Store, new ThrowingClient(error)).ProposeAsync(riverbend.SessionId, riverbend.Reviewer);
+        var result = await new ScopeAssistService(sampleSession.Store, new ThrowingClient(error)).ProposeAsync(sampleSession.SessionId, sampleSession.Reviewer);
         Assert.Equal(ScopeAssistService.Failed, result.Outcome);
-        Assert.Empty(riverbend.Requirements());
-        var run = Assert.Single(riverbend.Store.Rows(Schema.AssistRun.Table));
+        Assert.Empty(sampleSession.Requirements());
+        var run = Assert.Single(sampleSession.Store.Rows(Schema.AssistRun.Table));
         Assert.Equal(Choices.RunMode.Value("Live"), run[Schema.AssistRun.Mode]);
     }
 
@@ -242,13 +242,13 @@ public class ScopeAssistServiceTests
     public async Task IfOneDraftIsRefusedNoneAreKept()
     {
         // No hours mapped for L, so the first L-sized estimate line is refused by the guard mid-write.
-        var riverbend = new Riverbend(EffortHours.Parse("S=8;M=24"));
-        var result = await riverbend.ProposeFromFixture();
+        var sampleSession = new SampleSession(EffortHours.Parse("S=8;M=24"));
+        var result = await sampleSession.ProposeFromFixture();
         Assert.False(result.Success);
         Assert.StartsWith("Saving the drafts failed, so none were kept", result.Message);
-        Assert.Empty(riverbend.Requirements());
-        Assert.Empty(riverbend.Lines());
-        var run = Assert.Single(riverbend.Store.Rows(Schema.AssistRun.Table));
+        Assert.Empty(sampleSession.Requirements());
+        Assert.Empty(sampleSession.Lines());
+        var run = Assert.Single(sampleSession.Store.Rows(Schema.AssistRun.Table));
         Assert.Equal(Choices.RunOutcome.Value("Failed"), run[Schema.AssistRun.Outcome]);
         Assert.Equal(0, run[Schema.AssistRun.RequirementsProposed]);
     }
